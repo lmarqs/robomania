@@ -63,8 +63,7 @@ Enforced by `.agents/permission/policy.yaml`. A refusal is the rule working.
   (Vitest `unit`, Playwright `e2e`)
 - Settings: `.env` (gitignored, loaded by mise), arduino-cli in `arduino-cli.yaml`, board profiles in `sketch.yaml`;
   a sketch's secrets in its gitignored `local.h`
-- How the parts fit: `docs/`, by the map in `docs/README.md`; write and review pages with the
-  `docs-layout` skill
+- How the parts fit: use the map in [docs/README.md](docs/README.md).
 - A mise task: an executable `.mise/tasks/<namespace>/<task>`, run as `mise run <namespace>:<task>`.
 - A procedure an agent repeats: a skill in `.agents/skills/`.
 - A trap in one area: `.agents/memory/`, listed under Deep dive.
@@ -88,7 +87,7 @@ Enforced by `.agents/permission/policy.yaml`. A refusal is the rule working.
 ## Deep dive (read on demand)
 
 - How the sketches, `lib/` and the core fit together: `docs/architecture.md`.
-- Changing what agents may run, or how Claude or Codex is wired: the `agents-layout` skill and `.agents/README.md`.
+- Changing what agents may run, or how Claude or Codex is wired: [.agents/README.md](.agents/README.md).
 <!-- cook:begin io.github.lmarqs.cookbook:git#worktrees/worktrees -->
 <!-- io.github.lmarqs.cookbook:git#worktrees --instructions=AGENTS.md --instructions=README.md -->
 - Worktrees: branch `<branch>` is checked out at `.worktrees/<branch>`; `.worktrees/README.md` says how to
