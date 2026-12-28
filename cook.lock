@@ -2,8 +2,8 @@
 version: 1
 recipes:
   - name: "io.github.lmarqs.cookbook:agents#connect"
-    source: "io.github.lmarqs.cookbook:agents:11.0.2#connect"
-    sha256: "3dce6e93e88bbb4e4ade7ec51067760e74308134d46296b9fb0aeca0470b916b"
+    source: "io.github.lmarqs.cookbook:agents:16.0.0#connect"
+    sha256: "0308cf5abe1b8e290c288b288b7e3879a670a8f1b0cf932d03a57e33b9cd7ea6"
     arguments:
       "harness": ["claude","codex"]
     owns:
@@ -14,19 +14,12 @@ recipes:
           id: "io.github.lmarqs.cookbook:agents#connect/harnesses"
       keys:
         - file: ".agents/adapters/claude/settings.json"
-          path: ["hooks","SessionStart"]
+          path: ["permissions","allow"]
         - file: ".agents/adapters/claude/settings.json"
-          path: ["permissions"]
-        - file: ".agents/adapters/codex/config.toml"
-          path: ["approval_policy"]
-        - file: ".agents/adapters/codex/config.toml"
-          path: ["sandbox_mode"]
-        - file: ".agents/adapters/codex/config.toml"
-          path: ["sandbox_workspace_write","network_access"]
-        - file: ".agents/adapters/codex/hooks.json"
-          path: ["hooks","SessionStart"]
+          path: ["permissions","deny"]
       files:
-        - ".agents/hooks/session-start"
+        - ".agents/bin/launch"
+        - ".agents/runs/README.md"
       links:
         - ".claude/settings.json"
         - ".claude/skills"
@@ -34,12 +27,12 @@ recipes:
         - ".codex/hooks.json"
         - ".codex/rules"
   - name: "io.github.lmarqs.cookbook:agents#seed"
-    source: "io.github.lmarqs.cookbook:agents:15.1.0#seed"
-    sha256: "dcf9ee0d76e7f5f53016abfd23f8d5c178e8a7bb6931de73117769c7ecf83877"
+    source: "io.github.lmarqs.cookbook:agents:16.0.0#seed"
+    sha256: "0308cf5abe1b8e290c288b288b7e3879a670a8f1b0cf932d03a57e33b9cd7ea6"
     arguments: {}
     owns: {}
   - name: "io.github.lmarqs.cookbook:git#worktrees"
-    source: "io.github.lmarqs.cookbook:git:15.1.0#worktrees"
+    source: "io.github.lmarqs.cookbook:git:16.0.0#worktrees"
     sha256: "f7423fc4a23e095201def4311c844448e8038c33a269028eff185c9a19d86130"
     arguments:
       "instructions": ["AGENTS.md","README.md"]
