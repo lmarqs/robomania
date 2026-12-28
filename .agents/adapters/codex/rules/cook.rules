@@ -1,6 +1,5 @@
 # cook:begin io.github.lmarqs.cookbook:agents#connect/commands
 # io.github.lmarqs.cookbook:agents#connect --harness=claude --harness=codex
-# bypass: refuse reaches Claude only: --ignore-rules or an untrusted project skips these rules, --approve-for-me approves prompts
 prefix_rule(pattern = ["git", ["status", "diff", "log", "show"]], decision = "allow")
 prefix_rule(pattern = ["mise", "run", ["arduino:compile", "arduino:compile-all", "arduino:firmware", "site:test", "node:setup"]], decision = "allow")
 prefix_rule(pattern = ["mise", "tasks"], decision = "allow")
